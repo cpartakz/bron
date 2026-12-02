@@ -7,7 +7,6 @@ FROM php:8.3-apache
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libzip-dev unzip \
     && docker-php-ext-install -j"$(nproc)" bcmath zip \
-    && apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false \
     && rm -rf /var/lib/apt/lists/*
 
 # mod_rewrite нужен для public/.htaccess (красивые URL Laravel).

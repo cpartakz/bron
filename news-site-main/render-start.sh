@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 
-# Стартовый скрипт для Render (и любого Linux-хостинга с PHP 8.3+).
-# Render передаёт порт в переменной окружения PORT.
+# Запасной стартовый скрипт для обычного Linux-хостинга/VPS с PHP 8.3+.
+# Render использует Dockerfile и docker-entrypoint.sh.
+# Этот скрипт запускает встроенный сервер PHP и сам читает переменную PORT.
 set -euo pipefail
 
 APP_ROOT="$(cd "$(dirname "$0")" && pwd)"

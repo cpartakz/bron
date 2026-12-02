@@ -6,6 +6,14 @@ set -euo pipefail
 
 PORT="${PORT:-8080}"
 
+# Render генерирует APP_KEY как base64-строку из 32 байт без префикса,
+# а Laravel ждёт формат "base64:...". Приводим ключ к нужному виду.
+if [ -z "${APP_KEY:-}" ]; then
+    export APP_KEY="base64:$(head -c 32 /dev/urandom | base64 | tr -d '\n')"
+elif [ "${APP_KEY#base64:}" = "${APP_KEY}" ] && [ "${#APP_KEY}" -eq 44 ]; then
+    export APP_KEY="base64:${APP_KEY}"
+fi
+
 # Apache по умолчанию слушает 80, а Render ждёт приложение на $PORT.
 cat > /etc/apache2/ports.conf <<EOF
 Listen ${PORT}

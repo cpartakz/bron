@@ -62,7 +62,7 @@ Python, Ruby, Go, Elixir, Rust и Docker), поэтому проект соби�
 - `rootDir: news-site-main` и `dockerfilePath: ./Dockerfile`;
 - сборку образа: PHP 8.3 + Apache, `composer install --no-dev`;
 - запуск через `docker-entrypoint.sh` (миграции + демо-данные + Apache на порту Render);
-- переменные окружения, включая автоматически сгенерированный `APP_KEY`;
+- переменные окружения, включая `APP_KEY` (Render генерирует его, а entrypoint приводит к формату Laravel);
 - SQLite в качестве базы (файл создаётся при старте);
 - health-check `/up`.
 
