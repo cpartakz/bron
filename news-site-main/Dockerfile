@@ -1,6 +1,7 @@
-# PHP 8.3 + Apache — рабочий образ для Render (runtime: docker).
+# PHP 8.4 + Apache — рабочий образ для Render (runtime: docker).
+# Версия важна: в composer.lock пакеты Symfony 8.1 требуют PHP >= 8.4.1.
 # Render не поддерживает PHP как нативный runtime, поэтому деплой идёт через Docker.
-FROM php:8.3-apache
+FROM php:8.4-apache
 
 # Расширения PHP, которых нет в базовом образе.
 # pdo_sqlite, sqlite3, mbstring, dom, curl уже включены в официальный образ.

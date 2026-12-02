@@ -1,0 +1,53 @@
+name: Docker build & smoke test
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'news-site-main/**'
+      - '.github/workflows/docker-smoke.yml'
+  workflow_dispatch:
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build --tag chudo-obuv:ci news-site-main
+
+      - name: Start container
+        run: |
+          docker run -d --name chudo-obuv \
+            -p 10000:10000 \
+            -e PORT=10000 \
+            -e APP_ENV=production \
+            -e APP_DEBUG=false \
+            -e APP_KEY='B0jrphAPOY7pg92AN0c9MN4yecczLMdwnx4OkA1KFUk=' \
+            -e DB_CONNECTION=sqlite \
+            -e SESSION_DRIVER=database \
+            -e CACHE_STORE=file \
+            -e QUEUE_CONNECTION=sync \
+            -e LOG_CHANNEL=stderr \
+            -e SESSION_SECURE_COOKIE=false \
+            chudo-obuv:ci
+
+      - name: Wait for the app and check pages
+        run: |
+          code="000"
+          for i in $(seq 1 45); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:10000/up || true)
+            if [ "$code" = "200" ]; then break; fi
+            sleep 2
+          done
+          echo "GET /up -> $code"
+          test "$code" = "200"
+          for path in / /catalog /cart /login /register /images/boot1.jpg; do
+            echo "$path -> $(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:10000$path")"
+          done
+
+      - name: Container logs
+        if: always()
+        run: docker logs chudo-obuv || true

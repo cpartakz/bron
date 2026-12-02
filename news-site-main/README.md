@@ -16,7 +16,7 @@
 
 ## Локальный запуск
 
-Нужны PHP 8.3+ и Composer. База по умолчанию — SQLite, отдельный сервер БД не нужен.
+Нужны PHP 8.4+ и Composer. База по умолчанию — SQLite, отдельный сервер БД не нужен.
 
 ```powershell
 cd news-site-main
@@ -60,7 +60,7 @@ Python, Ruby, Go, Elixir, Rust и Docker), поэтому проект соби�
 
 - `runtime: docker` и бесплатный план;
 - `rootDir: news-site-main` и `dockerfilePath: ./Dockerfile`;
-- сборку образа: PHP 8.3 + Apache, `composer install --no-dev`;
+- сборку образа: PHP 8.4 + Apache, `composer install --no-dev`;
 - запуск через `docker-entrypoint.sh` (миграции + демо-данные + Apache на порту Render);
 - переменные окружения, включая `APP_KEY` (Render генерирует его, а entrypoint приводит к формату Laravel);
 - SQLite в качестве базы (файл создаётся при старте);
@@ -125,7 +125,7 @@ php artisan test
 - `database/seeders` — демо-данные;
 - `resources/views` — Blade-шаблоны;
 - `public/images` — изображения товаров;
-- `Dockerfile` — образ PHP 8.3 + Apache для Render;
+- `Dockerfile` — образ PHP 8.4 + Apache для Render;
 - `docker-entrypoint.sh` — миграции, демо-данные и запуск Apache;
 - `render-start.sh` — запасной вариант запуска через `php artisan serve` на обычном Linux-хостинге;
 - `../render.yaml` — Blueprint для Render (в корне git-репозитория).
