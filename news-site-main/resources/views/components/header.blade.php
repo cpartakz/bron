@@ -1,17 +1,13 @@
 <header style="background: #333; color: white; padding: 15px;">
     <nav>
-        <a href="/booking" style="color: white; margin-right: 20px; text-decoration: none;">Бронирование</a>
-        <a href="/my-bookings" style="color: white; margin-right: 20px; text-decoration: none;">Мои брони</a>
+        <a href="/catalog" style="color: white; margin-right: 20px; text-decoration: none; font-weight: bold;">Чудо Обувь</a>
+        <a href="/catalog" style="color: white; margin-right: 20px; text-decoration: none;">Каталог обуви</a>
+        <a href="/cart" style="color: white; margin-right: 20px; text-decoration: none;">Корзина</a>
         
         @auth
             @if(auth()->user()->role->name == 'admin')
                 <a href="/admin" style="color: white; margin-right: 20px; text-decoration: none;">Админка</a>
             @endif
-            
-            @if(auth()->user()->role->name == 'journalist' || auth()->user()->role->name == 'admin')
-                <a href="/journalist" style="color: white; margin-right: 20px; text-decoration: none;">Журналист</a>
-            @endif
-
             <span style="margin-left: 20px;">Привет, {{ auth()->user()->login }}!</span>
             <form method="POST" action="/logout" style="display:inline;">
                 @csrf

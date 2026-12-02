@@ -1,0 +1,12 @@
+# Архивы проектов не храним в репозитории
+*.zip
+
+# Служебные файлы ОС
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Локальные файлы окружения (основной .gitignore лежит в news-site-main)
+.env
+.env.*
+!.env.example

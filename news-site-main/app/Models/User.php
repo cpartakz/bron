@@ -5,14 +5,13 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use App\Models\Booking; // Подключаем модель бронирования
 
 class User extends Authenticatable
 {
     use HasFactory, Notifiable;
 
     /**
-     * Поля, которые можно заполнять массово.
+     * Поля, разрешённые для массового заполнения.
      *
      * @var array<int, string>
      */
@@ -23,7 +22,7 @@ class User extends Authenticatable
     ];
 
     /**
-     * Поля, которые скрыты при сериализации.
+     * Поля, скрытые при сериализации.
      *
      * @var array<int, string>
      */
@@ -33,7 +32,7 @@ class User extends Authenticatable
     ];
 
     /**
-     * Связь: Пользователь принадлежит одной роли.
+     * Связь: пользователь принадлежит одной роли.
      */
     public function role()
     {
@@ -41,7 +40,7 @@ class User extends Authenticatable
     }
 
     /**
-     * Связь: У пользователя может быть много статей.
+     * Связь: у пользователя может быть много статей.
      */
     public function texts()
     {
@@ -49,10 +48,18 @@ class User extends Authenticatable
     }
 
     /**
-     * Связь: У пользователя может быть много броней.
+     * Связь: у пользователя может быть много броней.
      */
     public function bookings()
     {
         return $this->hasMany(Booking::class);
+    }
+
+    /**
+     * Связь: у пользователя может быть много заказов.
+     */
+    public function orders()
+    {
+        return $this->hasMany(Order::class);
     }
 }

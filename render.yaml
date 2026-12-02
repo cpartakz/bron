@@ -1,0 +1,48 @@
+services:
+  - type: web
+    name: chudo-obuv
+    runtime: php
+    plan: free
+    rootDir: news-site-main
+    buildCommand: composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
+    startCommand: bash render-start.sh
+    healthCheckPath: /up
+    envVars:
+      - key: APP_NAME
+        value: "Чудо Обувь"
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: PHP_VERSION
+        value: "8.3"
+      - key: APP_KEY
+        generateValue: true
+      - key: APP_LOCALE
+        value: ru
+      - key: APP_FALLBACK_LOCALE
+        value: ru
+      - key: APP_FAKER_LOCALE
+        value: ru_RU
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: info
+      - key: DB_CONNECTION
+        value: sqlite
+      - key: SESSION_DRIVER
+        value: database
+      - key: CACHE_STORE
+        value: file
+      - key: QUEUE_CONNECTION
+        value: sync
+      - key: MAIL_MAILER
+        value: log
+      - key: FILESYSTEM_DISK
+        value: local
+      - key: BROADCAST_CONNECTION
+        value: log
+      - key: SESSION_SECURE_COOKIE
+        value: "true"
+      - key: SESSION_COOKIE
+        value: chudo_obuv_session

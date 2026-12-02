@@ -12,6 +12,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Render работает за HTTPS-прокси, поэтому доверяем его заголовкам.
+        $middleware->trustProxies(at: '*');
+
         // Вот здесь мы регистрируем наш CheckRole
         $middleware->alias([
             'role' => \App\Http\Middleware\CheckRole::class,
