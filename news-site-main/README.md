@@ -54,12 +54,14 @@ php artisan serve
 4. Render найдёт `render.yaml` в корне репозитория. Нажмите **Apply**.
 5. Дождитесь статуса **Live** и откройте выданный `https://...onrender.com` URL.
 
-`render.yaml` уже содержит:
+Render не поддерживает PHP как «нативный» runtime (доступны только Node,
+Python, Ruby, Go, Elixir, Rust и Docker), поэтому проект собирается через
+**Dockerfile**. `render.yaml` уже содержит:
 
-- runtime PHP и бесплатный план;
-- `rootDir: news-site-main`;
-- сборку `composer install --no-dev --optimize-autoloader`;
-- запуск через `bash render-start.sh` (миграции + демо-данные + сервер);
+- `runtime: docker` и бесплатный план;
+- `rootDir: news-site-main` и `dockerfilePath: ./Dockerfile`;
+- сборку образа: PHP 8.3 + Apache, `composer install --no-dev`;
+- запуск через `docker-entrypoint.sh` (миграции + демо-данные + Apache на порту Render);
 - переменные окружения, включая автоматически сгенерированный `APP_KEY`;
 - SQLite в качестве базы (файл создаётся при старте);
 - health-check `/up`.
@@ -69,11 +71,13 @@ php artisan serve
 В Render создайте **New + → Web Service** и укажите:
 
 - **Repository** — ваш репозиторий;
-- **Runtime** — `PHP`;
+- **Language / Runtime** — `Docker`;
 - **Root Directory** — `news-site-main`;
-- **Build Command** — `composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist`;
-- **Start Command** — `bash render-start.sh`;
+- **Dockerfile Path** — `./Dockerfile`;
 - **Plan** — `Free`.
+
+Команды сборки и запуска указывать не нужно: они заданы в `Dockerfile`
+и `docker-entrypoint.sh`.
 
 В разделе **Environment** добавьте переменные из `render.yaml`. Обязательно
 укажите `APP_ENV=production`, `APP_DEBUG=false`, `APP_KEY` (сгенерировать) и
@@ -121,5 +125,7 @@ php artisan test
 - `database/seeders` — демо-данные;
 - `resources/views` — Blade-шаблоны;
 - `public/images` — изображения товаров;
-- `render-start.sh` — стартовый скрипт для Render;
+- `Dockerfile` — образ PHP 8.3 + Apache для Render;
+- `docker-entrypoint.sh` — миграции, демо-данные и запуск Apache;
+- `render-start.sh` — запасной вариант запуска через `php artisan serve` на обычном Linux-хостинге;
 - `../render.yaml` — Blueprint для Render (в корне git-репозитория).
